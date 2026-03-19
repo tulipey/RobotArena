@@ -1,0 +1,502 @@
+/* ─── Page layout ─── */
+.combat-page {
+  min-height: 100vh;
+  background: #080c18;
+}
+
+.combat-page__content {
+  padding-top: 80px;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ─── Loading ─── */
+.combat-page__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 120px;
+  color: rgba(159, 225, 203, 0.5);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.combat-page__spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(93, 202, 165, 0.15);
+  border-top-color: #5dcaa5;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── 3D SCENE ─── */
+.combat-page__scene-section {
+  animation: fade-in 0.6s ease;
+}
+
+.combat-page__scene-wrapper {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(93, 202, 165, 0.1);
+  background: #0e1525;
+}
+
+.combat-page__scene-labels {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.combat-page__scene-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.combat-page__scene-label--left {
+  color: #5dcaa5;
+  border: 1px solid rgba(93, 202, 165, 0.3);
+}
+
+.combat-page__scene-label--right {
+  color: #e8593c;
+  border: 1px solid rgba(232, 89, 60, 0.3);
+}
+
+.combat-page__scene-vs {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: rgba(225, 245, 238, 0.3);
+  letter-spacing: 4px;
+}
+
+/* ─── Result overlay ─── */
+.combat-page__result-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  animation: fade-in 0.5s ease;
+  pointer-events: none;
+}
+
+.combat-page__result-overlay.win {
+  background: rgba(29, 158, 117, 0.15);
+}
+
+.combat-page__result-overlay.lose {
+  background: rgba(226, 75, 74, 0.15);
+}
+
+.combat-page__result-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 6px;
+}
+
+.combat-page__result-overlay.win .combat-page__result-text {
+  color: #5dcaa5;
+  text-shadow: 0 0 40px rgba(93, 202, 165, 0.5);
+}
+
+.combat-page__result-overlay.lose .combat-page__result-text {
+  color: #e24b4a;
+  text-shadow: 0 0 40px rgba(226, 75, 74, 0.5);
+}
+
+.combat-page__result-detail {
+  font-size: 14px;
+  color: rgba(225, 245, 238, 0.6);
+  letter-spacing: 1px;
+}
+
+/* ─── Sections ─── */
+.combat-page__section {
+  animation: fade-in 0.6s ease;
+}
+
+.combat-page__section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9fe1cb;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.combat-page__section-icon {
+  font-size: 16px;
+}
+
+/* ─── Empty state ─── */
+.combat-page__empty {
+  padding: 24px;
+  text-align: center;
+  color: rgba(159, 225, 203, 0.3);
+  font-size: 14px;
+  letter-spacing: 1px;
+  background: rgba(10, 14, 26, 0.5);
+  border: 1px solid rgba(93, 202, 165, 0.06);
+  border-radius: 12px;
+}
+
+/* ─── CHALLENGE CARD (received) ─── */
+.combat-page__challenge-card {
+  background: rgba(29, 158, 117, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { border-color: rgba(245, 158, 11, 0.2); }
+  50% { border-color: rgba(245, 158, 11, 0.4); }
+}
+
+.combat-page__challenge-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.combat-page__challenge-avatar {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.3));
+}
+
+.combat-page__challenge-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e1f5ee;
+  letter-spacing: 1px;
+}
+
+.combat-page__challenge-level {
+  font-size: 10px;
+  font-weight: 500;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 1px;
+}
+
+.combat-page__challenge-addr {
+  display: block;
+  font-size: 12px;
+  color: rgba(159, 225, 203, 0.4);
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+.combat-page__challenge-stake {
+  margin-left: auto;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f59e0b;
+  letter-spacing: 1px;
+}
+
+.combat-page__challenge-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ─── PLAYER CARDS ─── */
+.combat-page__players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.combat-page__player-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(10, 14, 26, 0.6);
+  border: 1px solid rgba(93, 202, 165, 0.06);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.combat-page__player-card:hover {
+  border-color: rgba(93, 202, 165, 0.15);
+  background: rgba(10, 14, 26, 0.8);
+}
+
+.combat-page__player-avatar {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(93, 202, 165, 0.2));
+}
+
+.combat-page__player-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.combat-page__player-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e1f5ee;
+  letter-spacing: 1px;
+}
+
+.combat-page__player-level {
+  font-size: 10px;
+  font-weight: 500;
+  color: #5dcaa5;
+  background: rgba(29, 158, 117, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 1px;
+}
+
+.combat-page__player-addr {
+  font-size: 12px;
+  color: rgba(159, 225, 203, 0.35);
+  letter-spacing: 0.5px;
+}
+
+.combat-page__player-stats {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ─── BUTTONS ─── */
+.combat-page__btn {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.combat-page__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.combat-page__btn--challenge {
+  color: #e8593c;
+  background: rgba(232, 89, 60, 0.06);
+  border-color: rgba(232, 89, 60, 0.3);
+  flex-shrink: 0;
+}
+
+.combat-page__btn--challenge:hover:not(:disabled) {
+  background: rgba(232, 89, 60, 0.15);
+  border-color: rgba(232, 89, 60, 0.5);
+  box-shadow: 0 0 16px rgba(232, 89, 60, 0.15);
+}
+
+.combat-page__btn--accept {
+  color: #5dcaa5;
+  background: rgba(29, 158, 117, 0.08);
+  border-color: rgba(93, 202, 165, 0.3);
+  flex: 1;
+}
+
+.combat-page__btn--accept:hover:not(:disabled) {
+  background: rgba(29, 158, 117, 0.18);
+  border-color: rgba(93, 202, 165, 0.6);
+  box-shadow: 0 0 16px rgba(29, 158, 117, 0.2);
+}
+
+.combat-page__btn--refuse {
+  color: #f09595;
+  background: rgba(226, 75, 74, 0.06);
+  border-color: rgba(226, 75, 74, 0.2);
+  flex: 1;
+}
+
+.combat-page__btn--refuse:hover:not(:disabled) {
+  background: rgba(226, 75, 74, 0.12);
+  border-color: rgba(226, 75, 74, 0.4);
+}
+
+/* ─── HISTORY ─── */
+.combat-page__history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.combat-page__history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid;
+  transition: background 0.2s;
+}
+
+.combat-page__history-item--win {
+  background: rgba(29, 158, 117, 0.04);
+  border-color: rgba(93, 202, 165, 0.1);
+}
+
+.combat-page__history-item--lose {
+  background: rgba(226, 75, 74, 0.04);
+  border-color: rgba(226, 75, 74, 0.1);
+}
+
+.combat-page__history-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.combat-page__history-item--win .combat-page__history-badge {
+  color: #5dcaa5;
+  background: rgba(29, 158, 117, 0.15);
+}
+
+.combat-page__history-item--lose .combat-page__history-badge {
+  color: #e24b4a;
+  background: rgba(226, 75, 74, 0.15);
+}
+
+.combat-page__history-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.combat-page__history-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e1f5ee;
+  letter-spacing: 0.5px;
+}
+
+.combat-page__history-detail {
+  font-size: 12px;
+  color: rgba(159, 225, 203, 0.4);
+  letter-spacing: 0.5px;
+}
+
+/* ─── TX Status ─── */
+.combat-page__tx-status {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: fade-in 0.3s ease;
+  text-align: center;
+}
+
+.combat-page__tx-status--info {
+  color: #9fe1cb;
+  background: rgba(29, 158, 117, 0.08);
+  border: 1px solid rgba(93, 202, 165, 0.15);
+}
+
+.combat-page__tx-status--success {
+  color: #97c459;
+  background: rgba(99, 153, 34, 0.08);
+  border: 1px solid rgba(99, 153, 34, 0.2);
+}
+
+.combat-page__tx-status--error {
+  color: #f09595;
+  background: rgba(226, 75, 74, 0.08);
+  border: 1px solid rgba(226, 75, 74, 0.2);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .combat-page__content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .combat-page__scene-wrapper {
+    height: 240px;
+  }
+
+  .combat-page__challenge-info {
+    flex-wrap: wrap;
+  }
+
+  .combat-page__challenge-stake {
+    margin-left: 0;
+  }
+
+  .combat-page__result-text {
+    font-size: 24px;
+  }
+}
